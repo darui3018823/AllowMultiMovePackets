@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "allowmultimovepackets",
+  "version": "${version}",
+  "name": "Allow Multi Move Packets",
+  "description": "Disables the Minecraft 26.3 per-tick duplicate position packet kick while keeping NaN/Inf validation intact. Server-side only.",
+  "authors": [
+    "darui3018823"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "mixins": [
+    "allowmultimovepackets.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_dependency}",
+    "java": ">=25"
+  }
+}
