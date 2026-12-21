@@ -11,4 +11,4 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 ./gradlew.bat build
 ```
 
-生成物は `build/libs/allow-multi-move-packets-26.3.0.0.jar` に出力されます。サーバーの `mods` フォルダに入れてください（クライアント側には不要です）。
+生成物は `build/libs/allow-multi-move-packets-26.3.0.0.jar` に出力されます。サーバーの `mods` フォルダに `fabric-language-kotlin` と一緒に入れてください（クライアント側には不要です）。
