@@ -2,8 +2,10 @@
   "required": true,
   "package": "com.daruks.allowmultimovepackets.mixin",
   "compatibilityLevel": "JAVA_25",
-  "server": [
-    "ServerGamePacketListenerImplMixin"
+  "mixins": [
+    "ServerGamePacketListenerImplMixin",
+    "CreativeModeTabMixin",
+    "BundleContentsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

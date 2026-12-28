@@ -1,0 +1,11 @@
+{
+  "item.allowmultimovepackets.xp_tome": "XP Tome",
+  "tooltip.allowmultimovepackets.xp_tome.stored": "Stored: %s / %s XP (Lv 0 -> Lv %s)",
+  "tooltip.allowmultimovepackets.xp_tome.deposit_hint": "Sneak + Right-Click: Store XP",
+  "tooltip.allowmultimovepackets.xp_tome.withdraw_hint": "Right-Click: Retrieve XP",
+  "message.allowmultimovepackets.xp_tome.deposited": "Stored +%s XP (%s / %s XP)",
+  "message.allowmultimovepackets.xp_tome.withdrawn": "Retrieved %s XP",
+  "message.allowmultimovepackets.xp_tome.full": "XP Tome is full (%s / %s XP)",
+  "message.allowmultimovepackets.xp_tome.empty": "XP Tome is empty (Sneak + Right-Click to store XP)",
+  "message.allowmultimovepackets.xp_tome.no_player_xp": "No experience to store"
+}

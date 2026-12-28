@@ -3,12 +3,20 @@
   "id": "allowmultimovepackets",
   "version": "${version}",
   "name": "Allow Multi Move Packets",
-  "description": "Disables the Minecraft 26.3 per-tick duplicate position packet kick while keeping NaN/Inf validation intact. Server-side only.",
+  "description": "Disables the Minecraft 26.3 per-tick duplicate position packet kick while keeping NaN/Inf validation intact, and adds a craftable XP Tome item to store up to 30 levels of experience.",
   "authors": [
     "darui3018823"
   ],
   "license": "MIT",
-  "environment": "server",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "com.daruks.allowmultimovepackets.AllowMultiMovePacketsMod"
+      }
+    ]
+  },
   "mixins": [
     "allowmultimovepackets.mixins.json"
   ],
