@@ -3,7 +3,7 @@
   "id": "allowmultimovepackets",
   "version": "${version}",
   "name": "Allow Multi Move Packets",
-  "description": "Disables the Minecraft 26.3 per-tick duplicate position packet kick while keeping NaN/Inf validation intact, and adds a craftable XP Tome item to store up to 30 levels of experience.",
+  "description": "Disables the Minecraft 26.3 per-tick duplicate position packet kick while keeping NaN/Inf validation intact, and adds a craftable XP Tome item to store up to 30 levels of experience, upgradable to 10x capacity.",
   "authors": [
     "darui3018823"
   ],

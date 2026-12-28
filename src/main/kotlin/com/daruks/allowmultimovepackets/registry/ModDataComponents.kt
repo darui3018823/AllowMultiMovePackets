@@ -13,7 +13,7 @@ object ModDataComponents {
         BuiltInRegistries.DATA_COMPONENT_TYPE,
         AllowMultiMovePacketsMod.id("stored_xp"),
         DataComponentType.builder<Int>()
-            .persistent(ExtraCodecs.intRange(0, XpMath.MAX_XP))
+            .persistent(ExtraCodecs.intRange(0, XpMath.MAX_CAPACITY))
             .networkSynchronized(ByteBufCodecs.VAR_INT)
             .ignoreSwapAnimation()
             .build(),

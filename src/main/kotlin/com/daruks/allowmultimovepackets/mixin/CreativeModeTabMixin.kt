@@ -2,7 +2,6 @@ package com.daruks.allowmultimovepackets.mixin
 
 import com.daruks.allowmultimovepackets.item.XpTomeItem
 import com.daruks.allowmultimovepackets.registry.ModItems
-import com.daruks.allowmultimovepackets.xp.XpMath
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.CreativeModeTab
@@ -30,12 +29,10 @@ abstract class CreativeModeTabMixin {
         val key = BuiltInRegistries.CREATIVE_MODE_TAB.getResourceKey(self).orElse(null) ?: return
         if (key.identifier() != Identifier.withDefaultNamespace("tools_and_utilities")) return
 
-        val emptyTome = ItemStack(ModItems.XP_TOME)
-        val fullTome = XpTomeItem.createWithXp(XpMath.MAX_XP)
+        val stacks = ModItems.XP_TOMES.flatMap { listOf(ItemStack(it), XpTomeItem.createFull(it)) } +
+            ItemStack(ModItems.XP_TOME_UPGRADE)
 
-        displayItems.add(emptyTome)
-        displayItems.add(fullTome)
-        displayItemsSearchTab.add(emptyTome)
-        displayItemsSearchTab.add(fullTome)
+        displayItems.addAll(stacks)
+        displayItemsSearchTab.addAll(stacks)
     }
 }

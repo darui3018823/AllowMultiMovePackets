@@ -1,7 +1,6 @@
 package com.daruks.allowmultimovepackets.item
 
 import com.daruks.allowmultimovepackets.registry.ModDataComponents
-import com.daruks.allowmultimovepackets.registry.ModItems
 import com.daruks.allowmultimovepackets.xp.XpMath
 import com.mojang.serialization.DataResult
 import java.util.Locale
@@ -24,7 +23,9 @@ import net.minecraft.world.item.component.TooltipDisplay
 import net.minecraft.world.level.Level
 import org.apache.commons.lang3.math.Fraction
 
-class XpTomeItem(properties: Properties) : Item(properties) {
+class XpTomeItem(properties: Properties, multiplier: Int = 1) : Item(properties) {
+
+    val capacity: Int = XpMath.capacityOf(multiplier)
 
     override fun use(level: Level, player: Player, hand: InteractionHand): InteractionResult {
         val stack = player.getItemInHand(hand)
@@ -44,16 +45,16 @@ class XpTomeItem(properties: Properties) : Item(properties) {
 
     private fun depositXp(level: ServerLevel, player: ServerPlayer, stack: ItemStack): InteractionResult {
         val stored = getStoredXp(stack)
-        if (stored >= XpMath.MAX_XP) {
+        if (stored >= capacity) {
             player.sendOverlayMessage(
-                Component.translatable("message.allowmultimovepackets.xp_tome.full", stored, XpMath.MAX_XP)
+                Component.translatable("message.allowmultimovepackets.xp_tome.full", stored, capacity)
                     .withStyle(ChatFormatting.YELLOW),
             )
             return InteractionResult.PASS
         }
 
         val playerTotalXp = XpMath.totalXpOf(player.experienceLevel, player.experienceProgress)
-        val toDeposit = XpMath.depositAmount(playerTotalXp, stored)
+        val toDeposit = XpMath.depositAmount(playerTotalXp, stored, capacity)
         if (toDeposit <= 0) {
             player.sendOverlayMessage(
                 Component.translatable("message.allowmultimovepackets.xp_tome.no_player_xp")
@@ -88,7 +89,7 @@ class XpTomeItem(properties: Properties) : Item(properties) {
             0.2,
         )
         player.sendOverlayMessage(
-            Component.translatable("message.allowmultimovepackets.xp_tome.deposited", toDeposit, newStored, XpMath.MAX_XP)
+            Component.translatable("message.allowmultimovepackets.xp_tome.deposited", toDeposit, newStored, capacity)
                 .withStyle(ChatFormatting.GREEN),
         )
         return InteractionResult.SUCCESS_SERVER
@@ -96,7 +97,7 @@ class XpTomeItem(properties: Properties) : Item(properties) {
 
     private fun withdrawXp(level: ServerLevel, player: ServerPlayer, stack: ItemStack): InteractionResult {
         val stored = getStoredXp(stack)
-        val toWithdraw = XpMath.withdrawAmount(stored)
+        val toWithdraw = XpMath.withdrawAmount(stored, capacity)
         if (toWithdraw <= 0) {
             player.sendOverlayMessage(
                 Component.translatable("message.allowmultimovepackets.xp_tome.empty")
@@ -155,7 +156,7 @@ class XpTomeItem(properties: Properties) : Item(properties) {
 
     override fun getBarWidth(stack: ItemStack): Int {
         val stored = getStoredXp(stack)
-        return ((stored.toDouble() / XpMath.MAX_XP.toDouble()) * 13.0).roundToInt().coerceIn(0, 13)
+        return ((stored.toDouble() / capacity.toDouble()) * 13.0).roundToInt().coerceIn(0, 13)
     }
 
     override fun getBarColor(stack: ItemStack): Int = BAR_COLOR_RGB
@@ -176,7 +177,7 @@ class XpTomeItem(properties: Properties) : Item(properties) {
             Component.translatable(
                 "tooltip.allowmultimovepackets.xp_tome.stored",
                 stored,
-                XpMath.MAX_XP,
+                capacity,
                 equivLevel,
             ).withStyle(if (stored > 0) ChatFormatting.GREEN else ChatFormatting.GRAY),
         )
@@ -197,14 +198,17 @@ class XpTomeItem(properties: Properties) : Item(properties) {
         val BUNDLE_WEIGHT: DataResult<Fraction> = DataResult.success(Fraction.getFraction(1, 64))
 
         fun getStoredXp(stack: ItemStack): Int =
-            stack.getOrDefault(ModDataComponents.STORED_XP, 0).coerceIn(0, XpMath.MAX_XP)
+            stack.getOrDefault(ModDataComponents.STORED_XP, 0).coerceIn(0, capacityOf(stack))
 
         fun setStoredXp(stack: ItemStack, xp: Int) {
-            stack.set(ModDataComponents.STORED_XP, xp.coerceIn(0, XpMath.MAX_XP))
+            stack.set(ModDataComponents.STORED_XP, xp.coerceIn(0, capacityOf(stack)))
         }
 
-        fun createWithXp(xp: Int): ItemStack =
-            ItemStack(ModItems.XP_TOME).also { setStoredXp(it, xp) }
+        fun createFull(tome: XpTomeItem): ItemStack =
+            ItemStack(tome).also { setStoredXp(it, tome.capacity) }
+
+        private fun capacityOf(stack: ItemStack): Int =
+            (stack.item as? XpTomeItem)?.capacity ?: XpMath.MAX_XP
 
         private fun formatLevel(level: Double): String {
             val rounded = (level * 10.0).roundToInt() / 10.0

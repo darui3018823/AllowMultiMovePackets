@@ -1,7 +1,6 @@
 package com.daruks.allowmultimovepackets.mixin;
 
 import com.daruks.allowmultimovepackets.item.XpTomeItem;
-import com.daruks.allowmultimovepackets.registry.ModItems;
 import com.mojang.serialization.DataResult;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.component.BundleContents;
@@ -18,7 +17,7 @@ public abstract class BundleContentsMixin {
         ItemInstance item,
         CallbackInfoReturnable<DataResult<Fraction>> cir
     ) {
-        if (item.is(ModItems.XP_TOME)) {
+        if (item.typeHolder().value() instanceof XpTomeItem) {
             cir.setReturnValue(XpTomeItem.BUNDLE_WEIGHT);
         }
     }

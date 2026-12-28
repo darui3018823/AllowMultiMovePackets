@@ -51,4 +51,16 @@ class XpMathTest {
         assertEquals(1395, XpMath.withdrawAmount(1395))
         assertEquals(0, XpMath.withdrawAmount(0))
     }
+
+    @Test
+    fun upgradedCapacitiesScaleAndStayLossless() {
+        assertEquals(listOf(2790, 5580, 8370, 11160, 13950), XpMath.UPGRADE_MULTIPLIERS.map(XpMath::capacityOf))
+        assertEquals(13950, XpMath.MAX_CAPACITY)
+        for (capacity in XpMath.UPGRADE_MULTIPLIERS.map(XpMath::capacityOf)) {
+            assertEquals(capacity - 1395, XpMath.depositAmount(20000, 1395, capacity))
+            assertEquals(capacity, XpMath.withdrawAmount(capacity, capacity))
+            val (level, remaining) = XpMath.levelAndRemainingXpOf(capacity)
+            assertEquals(capacity, XpMath.xpForLevel(level) + remaining)
+        }
+    }
 }

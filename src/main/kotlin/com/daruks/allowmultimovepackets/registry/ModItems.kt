@@ -2,6 +2,7 @@ package com.daruks.allowmultimovepackets.registry
 
 import com.daruks.allowmultimovepackets.AllowMultiMovePacketsMod
 import com.daruks.allowmultimovepackets.item.XpTomeItem
+import com.daruks.allowmultimovepackets.xp.XpMath
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -10,23 +11,28 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Rarity
 
 object ModItems {
-    private val XP_TOME_KEY: ResourceKey<Item> = ResourceKey.create(
-        Registries.ITEM,
-        AllowMultiMovePacketsMod.id("xp_tome"),
-    )
+    val XP_TOME: XpTomeItem = registerTome("xp_tome", 1)
 
-    @JvmField
-    val XP_TOME: XpTomeItem = Registry.register(
-        BuiltInRegistries.ITEM,
-        XP_TOME_KEY,
+    /** Every tome from the 1x one up to the largest, in upgrade order. */
+    val XP_TOMES: List<XpTomeItem> =
+        listOf(XP_TOME) + XpMath.UPGRADE_MULTIPLIERS.map { registerTome("xp_tome_${it}x", it) }
+
+    /** Smithing table addition that raises a tome by one tier. */
+    val XP_TOME_UPGRADE: Item = register("xp_tome_upgrade") { Item(it) }
+
+    private fun registerTome(name: String, multiplier: Int): XpTomeItem = register(name) {
         XpTomeItem(
-            Item.Properties()
-                .setId(XP_TOME_KEY)
-                .stacksTo(1)
+            it.stacksTo(1)
                 .rarity(Rarity.UNCOMMON)
                 .component(ModDataComponents.STORED_XP, 0),
-        ),
-    )
+            multiplier,
+        )
+    }
+
+    private fun <T : Item> register(name: String, factory: (Item.Properties) -> T): T {
+        val key: ResourceKey<Item> = ResourceKey.create(Registries.ITEM, AllowMultiMovePacketsMod.id(name))
+        return Registry.register(BuiltInRegistries.ITEM, key, factory(Item.Properties().setId(key)))
+    }
 
     fun register() {
         // Trigger object initialization during ModInitializer.onInitialize().

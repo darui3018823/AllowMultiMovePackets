@@ -8,7 +8,18 @@ import kotlin.math.roundToInt
  */
 object XpMath {
     const val MAX_LEVEL: Int = 30
-    const val MAX_XP: Int = 1395 // Cumulative XP from level 0 to level 30
+    const val MAX_XP: Int = 1395 // Cumulative XP from level 0 to level 30; capacity of the 1x tome
+
+    /** Capacity multipliers of the upgraded tomes, in upgrade order. */
+    val UPGRADE_MULTIPLIERS: List<Int> = listOf(2, 4, 6, 8, 10)
+
+    /** Capacity of the largest tome. */
+    val MAX_CAPACITY: Int = capacityOf(UPGRADE_MULTIPLIERS.last())
+
+    fun capacityOf(multiplier: Int): Int {
+        require(multiplier >= 1) { "multiplier must be positive, got $multiplier" }
+        return MAX_XP * multiplier
+    }
 
     /**
      * Exact match for Minecraft's Player.getXpNeededForNextLevel().
