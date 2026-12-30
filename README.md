@@ -12,3 +12,7 @@ $env:JAVA_HOME = $env:JAVA25_HOME
 ```
 
 生成物は `build/libs/allow-multi-move-packets-26.3.0.0.jar` に出力されます。サーバーの `mods` フォルダに `fabric-language-kotlin` と一緒に入れてください（クライアント側には不要です）。
+
+## ライセンス
+
+[BSD 2-Clause](LICENSE)
